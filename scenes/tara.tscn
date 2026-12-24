@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://343h71mffmuv"]
+
+[ext_resource type="Script" uid="uid://06c831x7cgjv" path="res://scripts/tara.gd" id="1_1ijov"]
+[ext_resource type="Texture2D" uid="uid://cjkpdh7d5i2lp" path="res://icon.svg" id="2_t4kc6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_06orc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t4kc6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c1an0"]
+size = Vector2(26.115486, 13.057747)
+
+[node name="Tara" type="CharacterBody2D" unique_id=1641170946]
+script = ExtResource("1_1ijov")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1110368217]
+scale = Vector2(0.25518614, 0.10386593)
+sprite_frames = SubResource("SpriteFrames_06orc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32695724]
+position = Vector2(0.20300674, -0.065662384)
+shape = SubResource("RectangleShape2D_c1an0")
