@@ -17,7 +17,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1an0"]
 size = Vector2(26.115486, 13.057747)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_opvwm"]
+radius = 26.394314
+
 [node name="Tara" type="CharacterBody2D" unique_id=1641170946]
+collision_layer = 2
 script = ExtResource("1_1ijov")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1110368217]
@@ -27,3 +31,12 @@ sprite_frames = SubResource("SpriteFrames_06orc")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32695724]
 position = Vector2(0.20300674, -0.065662384)
 shape = SubResource("RectangleShape2D_c1an0")
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=1962612493]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=574525546]
+shape = SubResource("CircleShape2D_opvwm")
+
+[connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]

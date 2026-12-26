@@ -22,8 +22,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qqm6f"]
 size = Vector2(13.799317, 14.146032)
 
-[node name="Ana" type="CharacterBody2D" unique_id=240657208]
+[node name="Ana" type="CharacterBody2D" unique_id=240657208 groups=["player"]]
 z_index = 10
+collision_layer = 16
 script = ExtResource("1_yckxk")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1166725464]
