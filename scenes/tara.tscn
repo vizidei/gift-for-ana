@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://343h71mffmuv"]
 
 [ext_resource type="Script" uid="uid://06c831x7cgjv" path="res://scripts/tara.gd" id="1_1ijov"]
-[ext_resource type="Texture2D" uid="uid://cjkpdh7d5i2lp" path="res://icon.svg" id="2_t4kc6"]
+[ext_resource type="Texture2D" uid="uid://cllybqde0k15o" path="res://assets/Tara.png" id="2_1ijov"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_06orc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_t4kc6")
+"texture": ExtResource("2_1ijov")
 }],
 "loop": 1,
 "name": &"default",
@@ -15,7 +15,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1an0"]
-size = Vector2(26.115486, 13.057747)
+size = Vector2(25.546688, 15.603512)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_opvwm"]
 radius = 26.394314
@@ -25,11 +25,13 @@ collision_layer = 2
 script = ExtResource("1_1ijov")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1110368217]
-scale = Vector2(0.25518614, 0.10386593)
+position = Vector2(1.4634573, 3.748569)
+scale = Vector2(0.41654482, 0.41654482)
 sprite_frames = SubResource("SpriteFrames_06orc")
+offset = Vector2(-2.6557605, -11.969022)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32695724]
-position = Vector2(0.20300674, -0.065662384)
+position = Vector2(1.598669, 1.813406)
 shape = SubResource("RectangleShape2D_c1an0")
 
 [node name="PickupArea" type="Area2D" parent="." unique_id=1962612493]

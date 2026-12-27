@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://5guveipl5o88"]
 
 [ext_resource type="Script" uid="uid://bwq70xa7skl2r" path="res://scripts/toto.gd" id="1_0yh8v"]
-[ext_resource type="Texture2D" uid="uid://cjkpdh7d5i2lp" path="res://icon.svg" id="2_t1k3n"]
+[ext_resource type="Texture2D" uid="uid://bqrxuhjvvmlju" path="res://assets/Toto.png" id="2_0yh8v"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_06orc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_t1k3n")
+"texture": ExtResource("2_0yh8v")
 }],
 "loop": 1,
 "name": &"default",
@@ -15,15 +15,29 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1an0"]
-size = Vector2(26.115486, 13.057747)
+size = Vector2(23.538946, 15.081137)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aaaad"]
+radius = 27.757545
 
 [node name="Toto" type="CharacterBody2D" unique_id=1641170946]
+collision_layer = 2
 script = ExtResource("1_0yh8v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1110368217]
-scale = Vector2(0.25518614, 0.10386593)
+position = Vector2(1.1075516, 1.1075516)
+scale = Vector2(0.3875047, 0.3875047)
 sprite_frames = SubResource("SpriteFrames_06orc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32695724]
-position = Vector2(0.20300674, -0.065662384)
+position = Vector2(1.8373804, 2.2278662)
 shape = SubResource("RectangleShape2D_c1an0")
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=2097268541]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=2102725977]
+shape = SubResource("CircleShape2D_aaaad")
+
+[connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]

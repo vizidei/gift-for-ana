@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4doekxxucpps"]
 
 [ext_resource type="Script" uid="uid://bbecp6nsgjhcp" path="res://scripts/ana.gd" id="1_yckxk"]
-[ext_resource type="Texture2D" uid="uid://cjkpdh7d5i2lp" path="res://icon.svg" id="2_6xu2s"]
+[ext_resource type="Texture2D" uid="uid://br3asvf3tvcy3" path="res://assets/Ana.png" id="2_6xu2s"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y64on"]
 animations = [{
@@ -20,7 +20,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qqm6f"]
-size = Vector2(13.799317, 14.146032)
+size = Vector2(13.382912, 23.704025)
 
 [node name="Ana" type="CharacterBody2D" unique_id=240657208 groups=["player"]]
 z_index = 10
@@ -28,10 +28,12 @@ collision_layer = 16
 script = ExtResource("1_yckxk")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1166725464]
-scale = Vector2(0.11512929, 0.11512929)
+scale = Vector2(0.58919674, 0.58919674)
 sprite_frames = SubResource("SpriteFrames_y64on")
 animation = &"idle"
 autoplay = "idle"
+offset = Vector2(-2.7715182, -14.444963)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=396305682]
+position = Vector2(-0.14706826, -2.9913802)
 shape = SubResource("RectangleShape2D_qqm6f")
