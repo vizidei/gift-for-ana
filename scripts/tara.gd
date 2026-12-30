@@ -50,18 +50,6 @@ func _move_along_trail() -> void:
 	if animated_sprite_2d and absf(movement.x) > 0.1:
 		animated_sprite_2d.flip_h = movement.x < 0  # Assumes your art faces right
  
-	#if not on_floor:
-		#_play("jump")
-	#elif absf(movement.x) > 0.1:
-		#_play("run")
-	#else:
-		#_play("idle")
- 
- 
-#func _play(animation: String) -> void:
-	#if animated_sprite_2d and animated_sprite_2d.animated_sprite_2d_frames and animated_sprite_2d.sprite_frames.has_animation(animation):
-		#animated_sprite_2d.play(animation)
- 
  
 # Call this after the player respawns or teleports
 func reset() -> void:

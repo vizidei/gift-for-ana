@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://crbjk0f45phly"]
+
+[ext_resource type="Script" uid="uid://bb3dm4252tvtd" path="res://scripts/level_select.gd" id="1_2epne"]
+[ext_resource type="Texture2D" uid="uid://cllybqde0k15o" path="res://assets/Tara.png" id="2_rif6e"]
+[ext_resource type="Texture2D" uid="uid://bqrxuhjvvmlju" path="res://assets/Toto.png" id="3_chg43"]
+
+[node name="LevelSelect" type="Control" unique_id=996529645]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2epne")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=432058345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.97455615, 0.5948428, 0.5963955, 1)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=474228911]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.193
+anchor_right = 0.5
+anchor_bottom = 0.193
+offset_left = -207.5
+offset_top = -47.833183
+offset_right = 207.5
+offset_bottom = 48.166817
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "unirea MICA"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect" unique_id=833561146]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.60800004
+anchor_right = 0.5
+anchor_bottom = 0.60800004
+offset_left = -503.88507
+offset_top = -218.82483
+offset_right = 503.885
+offset_bottom = 219.41031
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/HBoxContainer" unique_id=504821220]
+layout_mode = 2
+alignment = 1
+
+[node name="MoldovaButton" type="Button" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=202531217]
+custom_minimum_size = Vector2(50, 200)
+layout_mode = 2
+icon = ExtResource("2_rif6e")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1927410239]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+text = "Moldova"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect/HBoxContainer" unique_id=1587305982]
+layout_mode = 2
+alignment = 1
+
+[node name="TaraRomaneascaButton" type="Button" parent="ColorRect/HBoxContainer/VBoxContainer2" unique_id=1303277322]
+custom_minimum_size = Vector2(50, 200)
+layout_mode = 2
+icon = ExtResource("3_chg43")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer2" unique_id=576862430]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Tara Romaneasca"
+
+[connection signal="pressed" from="ColorRect/HBoxContainer/VBoxContainer/MoldovaButton" to="." method="_on_moldova_button_pressed"]
+[connection signal="pressed" from="ColorRect/HBoxContainer/VBoxContainer2/TaraRomaneascaButton" to="." method="_on_tara_romaneasca_button_pressed"]

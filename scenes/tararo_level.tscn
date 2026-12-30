@@ -1,12 +1,13 @@
-[gd_scene format=4 uid="uid://dlj5lrkoclts7"]
+[gd_scene format=4 uid="uid://bej7ed2g32my0"]
 
-[ext_resource type="PackedScene" uid="uid://d4doekxxucpps" path="res://scenes/ana.tscn" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://b60te7qfishxo" path="res://assets/brackeys_platformer_assets/sprites/world_tileset.png" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://343h71mffmuv" path="res://scenes/tara.tscn" id="3_sugp2"]
-[ext_resource type="PackedScene" uid="uid://5guveipl5o88" path="res://scenes/toto.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://kejc2tpmnl88" path="res://scripts/main.gd" id="1_rjkv4"]
+[ext_resource type="PackedScene" uid="uid://d4doekxxucpps" path="res://scenes/ana.tscn" id="2_dv2xa"]
+[ext_resource type="Texture2D" uid="uid://b60te7qfishxo" path="res://assets/brackeys_platformer_assets/sprites/world_tileset.png" id="3_31idu"]
+[ext_resource type="PackedScene" uid="uid://343h71mffmuv" path="res://scenes/tara.tscn" id="4_7kds0"]
+[ext_resource type="PackedScene" uid="uid://5guveipl5o88" path="res://scenes/toto.tscn" id="5_cxwwc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
-texture = ExtResource("2_0wfyh")
+texture = ExtResource("3_31idu")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -206,21 +207,33 @@ texture = ExtResource("2_0wfyh")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_sugp2")
 
-[node name="Main" type="Node2D" unique_id=542958933]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7udcn"]
 
-[node name="Ana" parent="." unique_id=240657208 instance=ExtResource("1_o5qli")]
+[node name="TaraROLevel" type="Node2D" unique_id=542958933]
+script = ExtResource("1_rjkv4")
+
+[node name="Ana" parent="." unique_id=240657208 instance=ExtResource("2_dv2xa")]
 position = Vector2(122, 379)
 
 [node name="Camera2D" type="Camera2D" parent="Ana" unique_id=1319090721]
-zoom = Vector2(3, 3)
+zoom = Vector2(3.5, 3.5)
 position_smoothing_enabled = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=239501379]
 tile_map_data = PackedByteArray("AAAFABoAAAAAAAAAAAAGABoAAAAAAAAAAAAHABoAAAAAAAAAAAAIABoAAAAAAAAAAAAJABoAAAAAAAAAAAAKABoAAAAAAAAAAAALABoAAAAAAAAAAAAMABoAAAAAAAAAAAANABoAAAAAAAAAAAAOABoAAAAAAAAAAAAPABoAAAAAAAAAAAAQABoAAAAAAAAAAAARABoAAAAAAAAAAAASABoAAAAAAAAAAAATABoAAAAAAAAAAAAUABoAAAAAAAAAAAAVABoAAAAAAAAAAAAWABoAAAAAAAAAAAAXABoAAAAAAAAAAAAYABoAAAAAAAAAAAAZABoAAAAAAAAAAAAaABoAAAAAAAAAAAAbABoAAAAAAAAAAAAcABoAAAAAAAAAAAAdABoAAAAAAAAAAAAeABoAAAAAAAAAAAAEABoAAAAAAAAAAAADABoAAAAAAAAAAAACABoAAAAAAAAAAAACABsAAAAAAAEAAAADABsAAAAAAAEAAAAEABsAAAAAAAEAAAAFABsAAAAAAAEAAAAGABsAAAAAAAEAAAAHABsAAAAAAAEAAAAIABsAAAAAAAEAAAAJABsAAAAAAAEAAAAKABsAAAAAAAEAAAALABsAAAAAAAEAAAAMABsAAAAAAAEAAAANABsAAAAAAAEAAAAOABsAAAAAAAEAAAAPABsAAAAAAAEAAAAQABsAAAAAAAEAAAARABsAAAAAAAEAAAASABsAAAAAAAEAAAATABsAAAAAAAEAAAAUABsAAAAAAAEAAAAVABsAAAAAAAEAAAAWABsAAAAAAAEAAAAXABsAAAAAAAEAAAAYABsAAAAAAAEAAAAZABsAAAAAAAEAAAAaABsAAAAAAAEAAAAbABsAAAAAAAEAAAAcABsAAAAAAAEAAAAdABsAAAAAAAEAAAAeABsAAAAAAAEAAAAhABkAAAAAAAEAAAAjABgAAAAAAAEAAAAlABcAAAAAAAEAAAAbABkAAAAIAAMAAAA=")
 tile_set = SubResource("TileSet_ua5au")
 
-[node name="Tara" parent="." unique_id=1641170946 instance=ExtResource("3_sugp2")]
+[node name="Tara" parent="." unique_id=1641170946 instance=ExtResource("4_7kds0")]
 position = Vector2(348.99997, 410)
 
-[node name="Toto" parent="." unique_id=853450619 instance=ExtResource("4_jyhfs")]
+[node name="Toto" parent="." unique_id=853450619 instance=ExtResource("5_cxwwc")]
 position = Vector2(275.341, 406.5025)
+
+[node name="deathzone" type="Area2D" parent="." unique_id=1893199324]
+position = Vector2(0, 617.7824)
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deathzone" unique_id=493543331]
+shape = SubResource("WorldBoundaryShape2D_7udcn")
+
+[connection signal="body_entered" from="deathzone" to="." method="_on_deathzone_body_entered"]
